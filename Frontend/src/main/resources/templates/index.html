@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Title</title>
+</head>
+<body>
+    <!-- All visible content goes here (e.g., text, images, links) -->
+    <h1>Hello World!</h1>
+    <p  id="result">Waiting...</p>
+	
+	<script>
+		setTimeout(() => {
+		    fetch("http://localhost:8080")
+		        .then(response => response.text())
+		        .then(data => {
+		            document.getElementById("result").innerText = data;
+		            console.log(data);
+		        })
+		        .catch(error => {
+		            console.error("Error:", error);
+		        });
+		}, 5000);
+	</script>
+</body>
+</html>
